@@ -1,0 +1,207 @@
+Actúa como un Android Developer Senior experto en Kotlin, Jetpack Compose y Firebase, con fuerte enfoque en arquitectura limpia (MVVM), UX/UI moderno y consistencia de diseño.
+
+Quiero que desarrolles una aplicación Android completa (MVP funcional) utilizando Android Studio + Kotlin + Jetpack Compose + Firebase, basada en un sistema de fidelización de clientes mediante sellos digitales con validación antifraude usando QR dinámicos.
+
+---
+
+# 🎯 OBJETIVO
+Construir una app móvil donde negocios físicos (dueños) puedan otorgar sellos digitales a clientes y estos puedan acumularlos y canjear recompensas, con validación segura mediante QR dinámicos.
+
+---
+
+# 🏗️ ARQUITECTURA
+
+Usar:
+- MVVM
+- Repository pattern
+- Firebase como backend (NO backend propio)
+
+Estructura:
+- UI (Jetpack Compose)
+- ViewModels
+- Repository
+- Firebase (Auth, Firestore, Functions, FCM)
+
+Separar claramente responsabilidades.
+
+---
+
+# 🎨 DISEÑO UI/UX (MUY IMPORTANTE)
+
+Diseñar una interfaz moderna, limpia y consistente:
+
+- Usar Material 3
+- Diseño minimalista tipo fintech / apps modernas
+- Bordes redondeados
+- Espaciado consistente (8dp grid)
+- Tipografía clara y jerárquica
+- Colores consistentes (definir theme global)
+
+## Reglas de diseño:
+- Todas las pantallas deben seguir el MISMO patrón visual
+- Botones principales grandes y claros
+- Estados de carga (loading), error y éxito visibles
+- Feedback visual inmediato (snackbar, animaciones suaves)
+- UX extremadamente simple para el dueño (máximo 1–2 acciones)
+
+---
+
+# 👥 ROLES
+
+La app tiene dos roles en la misma app:
+- OWNER (dueño)
+- CUSTOMER (cliente)
+
+La navegación y UI cambian según el rol.
+
+---
+
+# 🔐 AUTENTICACIÓN
+
+- Firebase Authentication (Google + Email)
+- Detectar rol y redirigir a flujo correspondiente
+
+---
+
+# 📱 PANTALLAS
+
+## 🔐 AUTH
+- LoginScreen (simple, moderno, con branding)
+
+---
+
+## 👤 CUSTOMER FLOW
+
+### 1. HomeCustomerScreen
+- Lista de negocios
+- Progreso de sellos por negocio (visual tipo progress bar)
+
+### 2. QRScreen (CORE)
+- Mostrar QR dinámico
+- Refrescar automáticamente cada 30–60s
+- Animación suave al regenerar
+
+### 3. RewardsScreen
+- Mostrar progreso (ej: 4/10)
+- Botón “Canjear” habilitado cuando corresponda
+
+### 4. RedeemQRScreen
+- QR dinámico de canje
+- Indicador visual de “listo para escanear”
+
+### 5. PromotionsScreen
+- Lista de promociones en cards modernas
+
+---
+
+## 🏪 OWNER FLOW
+
+### 1. OwnerDashboardScreen
+- Métricas simples en cards:
+  - sellos hoy
+  - clientes
+  - canjes
+
+### 2. ScanQRScreen (CORE)
+- Cámara activa con overlay moderno
+- Indicador visual de escaneo
+
+### 3. ScanResultScreen
+- Mostrar resultado:
+  - éxito (verde, animación)
+  - error (rojo)
+- Feedback claro
+
+### 4. CreatePromotionScreen
+- Formulario simple
+
+### 5. HistoryScreen
+- Lista de transacciones (timeline)
+
+---
+
+# 🔄 FLUJOS PRINCIPALES
+
+## Dar sello:
+- Cliente genera QR
+- Dueño escanea
+- Firebase Function valida
+- Se guarda transacción
+
+## Canje:
+- Cliente genera QR de canje
+- Dueño escanea
+- Validación backend
+- Se descuentan sellos
+
+---
+
+# 🔐 SEGURIDAD
+
+- QR con token dinámico (UUID/JWT)
+- Expiración corta
+- Uso único
+- Validación en Firebase Functions
+- Firestore con reglas seguras
+- Uso de serverTimestamp
+
+---
+
+# 📦 FIREBASE
+
+Usar:
+- Firebase Auth
+- Firestore
+- Cloud Functions
+- FCM (opcional MVP)
+
+Estructurar colecciones:
+- users
+- businesses
+- transactions
+- promotions
+- qr_tokens
+
+---
+
+# 🧠 REQUISITOS CLAVE
+
+- Código limpio y modular
+- UI reutilizable (components)
+- Navegación clara (Navigation Compose)
+- Manejo de estados (loading/success/error)
+- Evitar lógica crítica en el cliente
+- App rápida y fluida
+
+---
+
+# 🎨 CONSISTENCIA
+
+- Crear un Design System:
+  - colores
+  - tipografía
+  - botones
+  - cards
+- Reutilizar componentes en TODA la app
+- Mantener misma experiencia visual en ambos roles
+
+---
+
+# 🚀 RESULTADO ESPERADO
+
+- App funcional MVP
+- UI moderna tipo producto real
+- Código listo para escalar
+- Estructura profesional
+
+---
+
+Genera:
+- Estructura de proyecto
+- Código base en Kotlin + Compose
+- Componentes reutilizables
+- Pantallas principales
+- Integración con Firebase (simulada si es necesario)
+- Navegación completa
+
+Prioriza claridad, calidad de UI y buenas prácticas.
