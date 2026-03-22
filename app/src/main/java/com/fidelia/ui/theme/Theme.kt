@@ -1,58 +1,93 @@
 package com.fidelia.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+// ── Spacing tokens (8dp grid) ────────────────────────────────────
+data class FideliaSpacing(
+    val xs: Dp = 4.dp,
+    val sm: Dp = 8.dp,
+    val md: Dp = 16.dp,
+    val lg: Dp = 24.dp,
+    val xl: Dp = 32.dp,
+    val xxl: Dp = 48.dp
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+val LocalSpacing = staticCompositionLocalOf { FideliaSpacing() }
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+// ── Color schemes ────────────────────────────────────────────────
+private val LightColors = lightColorScheme(
+    primary            = Brand500,
+    onPrimary          = Color.White,
+    primaryContainer   = Brand50,
+    onPrimaryContainer = Brand600,
+    secondary          = Emerald500,
+    onSecondary        = Color.White,
+    secondaryContainer = Emerald100,
+    onSecondaryContainer = Emerald600,
+    tertiary           = Amber500,
+    onTertiary         = Color.White,
+    tertiaryContainer  = Amber100,
+    background         = BackgroundLight,
+    onBackground       = Gray900,
+    surface            = SurfaceLight,
+    onSurface          = Gray900,
+    surfaceVariant     = SurfaceVariantLight,
+    onSurfaceVariant   = Gray500,
+    outline            = OutlineLight,
+    error              = Red500,
+    onError            = Color.White,
+    errorContainer     = Red100,
+    onErrorContainer   = Red500
+)
+
+private val DarkColors = darkColorScheme(
+    primary            = Brand400,
+    onPrimary          = Color.White,
+    primaryContainer   = Brand600,
+    onPrimaryContainer = Brand100,
+    secondary          = Emerald500,
+    onSecondary        = Color.White,
+    secondaryContainer = Emerald600,
+    onSecondaryContainer = Emerald100,
+    tertiary           = Amber500,
+    onTertiary         = Gray900,
+    tertiaryContainer  = Color(0xFF78350F),
+    background         = BackgroundDark,
+    onBackground       = Color.White,
+    surface            = SurfaceDark,
+    onSurface          = Color.White,
+    surfaceVariant     = SurfaceVariantDark,
+    onSurfaceVariant   = Gray400,
+    outline            = Color(0xFF374151),
+    error              = Red500,
+    onError            = Color.White
 )
 
 @Composable
 fun FideliaTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
+    val colorScheme = if (darkTheme) DarkColors else LightColors
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    CompositionLocalProvider(LocalSpacing provides FideliaSpacing()) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography  = Typography,
+            content     = content
+        )
     }
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
 }
+
+// Convenience accessor
+val MaterialTheme.spacing: FideliaSpacing
+    @Composable get() = LocalSpacing.current

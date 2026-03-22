@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "814404438595",
+    "project_id": "fideliaapp-5beed",
+    "storage_bucket": "fideliaapp-5beed.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:814404438595:android:dafa1b6936896ebbaaa2f6",
+        "android_client_info": {
+          "package_name": "com.fidelia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCru9bVTKK4VAi6lUJFQGL0Q3LgYqwn-Y4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
